@@ -1230,7 +1230,7 @@ function viewHome(){
       [5,10,20].map(n=>'<button data-a="len" data-n="'+n+'" aria-pressed="'+(store.len===n)+'">'+n+'問</button>').join('')+'</div></div>'+
     '<button class="ghost" data-a="notebook" '+(noteN?'':'disabled')+'><span class="gl">'+NOTE_ICON+'<span>復習ノート<br><small>つまづいた問題を攻略してパワーアップ！</small></span></span><b>'+noteN+'問</b></button></div>'+
     '</section>'+
-    '<p class="note">進み具合は、この端末のブラウザに保存されます。<br><button class="reset" data-a="reset">記録をリセット</button></p>';
+    '<p class="note">進み具合は、この端末のブラウザに保存されます。<br><a class="reset" href="https://ainotenoue.github.io/backup/">💾 記録のバックアップ</a>　<button class="reset" data-a="reset">記録をリセット</button></p>';
 }
 
 function viewQuiz(){
