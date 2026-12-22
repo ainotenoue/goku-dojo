@@ -1201,12 +1201,10 @@ function next(){
 
 /* ===== 画面 ===== */
 function viewHome(){
-  const dl=daysLeft();
   const r=rankOf(store.xp);const cur=RANKS[r][0];const nx=RANKS[r+1];
   const pct=nx?Math.round((store.xp-cur)/(nx[0]-cur)*100):100;
   const d=store.day.d===todayStr()?store.day:{n:0,c:0};
   const noteN=ITEMS.filter(inNote).length;
-  const badge=dl>0?'<b>あと '+dl+' 日</b>':dl===0?'<b>今日が入試当日</b>':'入試おつかれさま';
   const best=RANKS[RANKS.length-1][1];
   const cards=ORDER.map(k=>{
     const pool=ITEMS.filter(i=>i.type===k);const m=pool.filter(collected).length;
@@ -1216,7 +1214,7 @@ function viewHome(){
       '<span class="mm"><span class="bar"><i style="width:'+Math.round((cv>=0?vg/vn:1)*100)+'%"></i></span>'+(cv>=0?'<b class="vol">'+volName(cv)+'</b> '+vg+' / '+vn+'<span class="tot">全 '+m+' / '+pool.length+'</span>':'<b class="vol">制覇！</b> '+m+' / '+pool.length)+'</span></button>';
   }).join('');
   const allM=store.col.length;
-  return '<header class="hero"><div class="hrow"><a class="plaza" href="https://ainotenoue.github.io/">← ひろばへ</a><div class="bwrap"><span class="badge">'+badge+'</span><span class="ver">v2.1</span></div></div><h1 class="title">Wild Word World</h1>'+
+  return '<header class="hero"><div class="hrow"><a class="plaza" href="https://ainotenoue.github.io/">← ひろばへ</a><div class="bwrap"><span class="ver">v2.1</span></div></div><h1 class="title">Wild Word World</h1>'+
       '<p class="lead">〜'+best+'を目指そう〜</p></header>'+
     '<section class="status">'+
       '<div class="panel"><div class="l1"><small>称号</small><b>'+RANKS[r][1]+'</b>'+(store.best?'<span class="best">最大コンボ <b>'+store.best+'</b></span>':'')+'</div>'+
